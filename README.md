@@ -6,6 +6,8 @@ Coastwrite is a minimal, plain text editor for Android, loosely based on the no 
 No accounts, no cloud and no libraries are needed, it free and open source.
 A delta mode to see what you added / deleted / moved around is included, search and replace and other helpful gestures.
 
+<p align="center"><img src="docs/ui.jpg" width="96" alt="Coastwrite icon"></p>
+
 ## Features
 
 - **Top bar:** ☰ on the left (Load file, Save, Save as…, Compare with…, Close file, Quit), ↶ ↷ (undo, redo), **d** (Delta mode), the magnifier (find) and ⋮ on the right (Font, Font size, Line spacing, Auto save, Dark mode, Show hidden files).
