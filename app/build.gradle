@@ -1,0 +1,52 @@
+apply plugin: "com.android.application"
+
+android {
+    namespace "app.coastwrite"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.coastwrite"
+        minSdk 24
+        targetSdk 35
+        versionCode 11
+        versionName "1.2.2"
+    }
+
+    // Release signing: keystore/keystore.properties (or the same keys in ~/.gradle/gradle.properties / -P)
+    def ks = rootProject.file("keystore/keystore.properties")
+    if (ks.exists()) {
+        def p = new Properties()
+        ks.withInputStream { p.load(it) }
+        p.each { k, v -> if (!project.hasProperty(k)) project.ext.set(k, v) }
+    }
+    signingConfigs {
+        release {
+            if (project.hasProperty("COASTWRITE_STORE_FILE")) {
+                storeFile file(COASTWRITE_STORE_FILE)
+                storePassword COASTWRITE_STORE_PASSWORD
+                keyAlias COASTWRITE_KEY_ALIAS
+                keyPassword COASTWRITE_KEY_PASSWORD
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (project.hasProperty("COASTWRITE_STORE_FILE")) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // MANAGE_EXTERNAL_STORAGE is intentional: a file editor with its own file browser
+        disable "ProtectedPermissions", "ScopedStorage"
+        checkReleaseBuilds false
+    }
+}

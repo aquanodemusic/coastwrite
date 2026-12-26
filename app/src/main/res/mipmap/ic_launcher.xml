@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the icon before Android 8 (no adaptive icons): the same on a round tile -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF286C79" android:pathData="M8,54 a46,46 0 0,1 92,0 z" />
+    <path android:fillColor="#FF2F7D8C" android:pathData="M8,54 a46,46 0 0,0 92,0 z" />
+    <path android:strokeColor="#FFF2D9A6" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M35,79 q6,-5.5 12,0 t12,0 t12,0" />
+    <group android:translateX="33" android:translateY="75" android:rotation="-45">
+        <path android:fillColor="#FFF2F2F2" android:pathData="M0,0 L14,-7.5 L14,7.5 Z" />
+        <!-- the body, with the three bands near its end cut out (even-odd) -->
+        <path android:fillColor="#FFF2F2F2" android:fillType="evenOdd"
+            android:pathData="M16.2,-7.5 H50.5 A7.5,7.5 0 0 1 50.5,7.5 H16.2 Z M39,-7.5 h1.7 v15 h-1.7 Z M42.8,-7.5 h1.7 v15 h-1.7 Z M46.6,-7.5 h1.7 v15 h-1.7 Z" />
+    </group>
+</vector>

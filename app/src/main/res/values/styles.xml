@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Coastwrite" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#2F7D8C</item>
+        <item name="android:colorPrimary">#FBFAF7</item>
+        <item name="android:colorPrimaryDark">#FBFAF7</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">#FBFAF7</item>
+        <item name="android:navigationBarColor">#FBFAF7</item>
+    </style>
+</resources>
